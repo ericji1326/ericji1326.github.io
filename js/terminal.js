@@ -106,8 +106,22 @@
       var dashes = width - head.length - 1;
       if (index) lines.push("");
       lines.push(head + (dashes > 0 ? " " + "─".repeat(dashes) : ""));
-      lines.push((job.role || "") + (job.company ? "  ·  " + job.company : ""));
-      if (job.location) lines.push(job.location);
+      if (job.roles && job.roles.length) {
+        if (job.company) lines.push(job.company);
+        if (job.location) lines.push(job.location);
+        var roleCol = 0;
+        job.roles.forEach(function (r) {
+          roleCol = Math.max(roleCol, (r.role || "").length);
+        });
+        job.roles.forEach(function (r) {
+          var name = r.role || "";
+          var gap = roleCol - name.length + 3;
+          lines.push("    " + name + (r.period ? " ".repeat(gap) + r.period : ""));
+        });
+      } else {
+        lines.push((job.role || "") + (job.company ? "  ·  " + job.company : ""));
+        if (job.location) lines.push(job.location);
+      }
       if (job.team) lines.push("    team:   " + job.team);
       if (job.skills) lines.push("    skills: " + job.skills);
       (job.detail || []).forEach(function (line) {

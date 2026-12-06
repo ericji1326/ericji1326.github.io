@@ -50,12 +50,19 @@ var EJI_PROFILE = {
   // optional detail (array of extra lines).
   experience: [
     {
+      // A promotion within one company: set `company`/`period` for the whole
+      // tenure, then list each title in `roles` (newest first) with its own
+      // dates. For a single-title job, omit `roles` and use `role` instead,
+      // like every other block below.
       period: "May 2025 - Present",
-      role: "Associate Software Engineer",
       company: "Riot Games",
       location: "Los Angeles, California",
       team: "VALORANT Core Services",
-      skills: "Go, Kubernetes, CI/CD, Microservices, Loadtesting"
+      skills: "Go, Kubernetes, CI/CD, Microservices, Loadtesting",
+      roles: [
+        { role: "Software Engineer", period: "Sep 2026 - Present" },
+        { role: "Associate Software Engineer", period: "May 2025 - Aug 2026" }
+      ]
     },
     {
       period: "Sep 2024 - Dec 2024",
