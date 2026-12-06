@@ -107,8 +107,9 @@
       if (index) lines.push("");
       lines.push(head + (dashes > 0 ? " " + "─".repeat(dashes) : ""));
       if (job.roles && job.roles.length) {
-        if (job.company) lines.push(job.company);
-        if (job.location) lines.push(job.location);
+        var headline = job.company || "";
+        if (job.location) headline += (headline ? " · " : "") + job.location;
+        if (headline) lines.push(headline);
         var roleCol = 0;
         job.roles.forEach(function (r) {
           roleCol = Math.max(roleCol, (r.role || "").length);
@@ -116,7 +117,7 @@
         job.roles.forEach(function (r) {
           var name = r.role || "";
           var gap = roleCol - name.length + 3;
-          lines.push("    " + name + (r.period ? " ".repeat(gap) + r.period : ""));
+          lines.push(name + (r.period ? " ".repeat(gap) + r.period : ""));
         });
       } else {
         lines.push((job.role || "") + (job.company ? "  ·  " + job.company : ""));
